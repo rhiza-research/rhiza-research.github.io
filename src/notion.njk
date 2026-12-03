@@ -1,0 +1,19 @@
+---
+layout: blog-base.njk
+pagination:
+  data: notion
+  size: 1
+  alias: notionPage
+permalink: "{{ notionPage.url }}"
+eleventyComputed:
+  title: "{{ notionPage.title | safe }}"
+---
+<article class="blog-post">
+	<h2>{{ notionPage.title }}</h2>
+	<div class="blog-content">
+		{{ notionPage.html | safe }}
+	</div>
+	{% if notionPage.parent %}
+	<p class="blog-back"><a href="{{ notionPage.parent.url | url }}">← {{ notionPage.parent.title }}</a></p>
+	{% endif %}
+</article>
