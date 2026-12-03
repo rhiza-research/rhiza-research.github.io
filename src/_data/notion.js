@@ -68,8 +68,9 @@ async function block(b, page, inner) {
 		case "toggle":
 			return `<details><summary>${t}</summary>${inner}</details>`;
 		case "quote":
+			return `<blockquote>${t}${inner}</blockquote>`;
 		case "callout":
-			return `<blockquote>${v.icon?.emoji ?? ""} ${t}${inner}</blockquote>`;
+			return `<blockquote class="callout">${v.icon?.emoji ?? ""} ${t}${inner}</blockquote>`;
 		case "code":
 			return `<pre><code>${esc(plain(v.rich_text))}</code></pre>`;
 		case "equation":
@@ -77,14 +78,16 @@ async function block(b, page, inner) {
 		case "divider":
 			return "<hr>";
 		case "table":
-			return `<table>${inner}</table>`;
+			return `<table>${v.has_column_header ? inner.replace(/^<tr>.*?<\/tr>/, (r) => r.replace(/td>/g, "th>")) : inner}</table>`;
 		case "table_row":
 			return `<tr>${v.cells.map((c) => `<td>${text(c)}</td>`).join("")}</tr>`;
 		case "bookmark":
 		case "embed":
 		case "link_preview":
 			return `<p><a href="${esc(v.url)}">${text(v.caption) || esc(v.url)}</a></p>`;
-		case "image": {
+		case "image":
+		case "video": {
+			if (b.type === "video" && v.external) return `<p><a href="${esc(v.external.url)}">${text(v.caption) || esc(v.external.url)}</a></p>`;
 			// Notion-hosted file URLs expire within the hour, so they are copied into the site.
 			let src = v.external?.url ?? v.file.url;
 			if (v.file) {
@@ -93,10 +96,11 @@ async function block(b, page, inner) {
 				await fs.writeFile(`${files}/${name}`, Buffer.from(await (await fetch(src)).arrayBuffer()));
 				src = `/notion-files/${name}`;
 			}
-			return `<figure><img src="${esc(src)}" alt="${esc(plain(v.caption))}">${v.caption?.length ? `<figcaption>${text(v.caption)}</figcaption>` : ""}</figure>`;
+			const media = b.type === "video" ? `<video src="${esc(src)}" controls preload="metadata"></video>` : `<img src="${esc(src)}" alt="${esc(plain(v.caption))}">`;
+			return `<figure>${media}${v.caption?.length ? `<figcaption>${text(v.caption)}</figcaption>` : ""}</figure>`;
 		}
 		case "child_page": {
-			const child = { id: b.id, title: v.title, url: `${page.url}${slug(v.title)}/`, parent: { title: page.title, url: page.url } };
+			const child = { id: b.id, title: v.title, url: `${page.url}${slug(v.title)}/`, root: page.root, parent: { title: page.title, url: page.url } };
 			page.children.push(child);
 			return `<p><a href="${child.url}">${esc(v.title)}</a></p>`;
 		}
@@ -130,12 +134,12 @@ module.exports = async () => {
 		.filter(({ parent }) => parent.type === "workspace" || (parent.type === "page_id" && !ids.has(parent.page_id)))
 		.map((p) => {
 			const title = plain(Object.values(p.properties).find((x) => x.type === "title").title);
-			return { id: p.id, title, url: `/${slug(title)}/` };
+			return { id: p.id, title, url: `/${slug(title)}/`, root: `/${slug(title)}/` };
 		});
-	for (const page of pages) {
-		page.children = [];
-		page.html = await blocks(page.id, page);
-		pages.push(...page.children);
+	for (let i = 0; i < pages.length; i++) {
+		pages[i].children = [];
+		pages[i].html = await blocks(pages[i].id, pages[i]);
+		pages.splice(i + 1, 0, ...pages[i].children);
 	}
 	// Links to a mirrored page point at its page here instead of notion.so.
 	const urls = new Map(pages.map((p) => [p.id.replace(/-/g, ""), p.url]));

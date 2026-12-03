@@ -1,0 +1,5 @@
+<ol>
+	{%- for p in notion %}{% if p.root == notionPage.root %}
+	<li><a href="{{ p.url | url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+	{%- endif %}{% endfor %}
+</ol>
