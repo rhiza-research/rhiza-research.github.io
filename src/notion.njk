@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 <article class="blog-post">
 	<h2>{{ notionPage.title }}</h2>
-	<div class="blog-content">
+	<div class="blog-content notion">
 		{{ notionPage.html | safe }}
 	</div>
 	{% if notionPage.parent %}

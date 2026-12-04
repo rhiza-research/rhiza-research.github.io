@@ -1,5 +1,14 @@
 <ol>
 	{%- for p in notion %}{% if p.root == notionPage.root %}
-	<li><a href="{{ p.url | url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+	<li>
+		<a href="{{ p.url | url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+		{%- if p.url == page.url and p.headings.length %}
+		<ul class="toc">
+			{%- for h in p.headings %}
+			<li><a href="#{{ h.id }}">{{ h.title }}</a></li>
+			{%- endfor %}
+		</ul>
+		{%- endif %}
+	</li>
 	{%- endif %}{% endfor %}
 </ol>

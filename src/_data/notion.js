@@ -58,8 +58,12 @@ async function block(b, page, inner) {
 			return `<p>${t}</p>${inner}`;
 		case "heading_1":
 		case "heading_2":
-		case "heading_3":
-			return `<h${+b.type.at(-1) + 1}>${t}</h${+b.type.at(-1) + 1}>${inner}`;
+		case "heading_3": {
+			const n = +b.type.at(-1) + 1;
+			const id = slug(plain(v.rich_text));
+			if (n < 4) page.headings.push({ id, title: plain(v.rich_text) });
+			return `<h${n} id="${id}">${t}</h${n}>${inner}`;
+		}
 		case "bulleted_list_item":
 		case "numbered_list_item":
 			return `<li>${t}${inner}</li>`;
@@ -70,7 +74,7 @@ async function block(b, page, inner) {
 		case "quote":
 			return `<blockquote>${t}${inner}</blockquote>`;
 		case "callout":
-			return `<blockquote class="callout">${v.icon?.emoji ?? ""} ${t}${inner}</blockquote>`;
+			return `<blockquote class="callout">${t ? `<p>${v.icon?.emoji ?? ""} ${t}</p>` : ""}${inner}</blockquote>`;
 		case "code":
 			return `<pre><code>${esc(plain(v.rich_text))}</code></pre>`;
 		case "equation":
@@ -138,6 +142,7 @@ module.exports = async () => {
 		});
 	for (let i = 0; i < pages.length; i++) {
 		pages[i].children = [];
+		pages[i].headings = [];
 		pages[i].html = await blocks(pages[i].id, pages[i]);
 		pages.splice(i + 1, 0, ...pages[i].children);
 	}

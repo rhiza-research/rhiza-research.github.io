@@ -909,42 +909,80 @@ dd code {
 	font-style: italic;
 }
 
-.blog-content .callout {
+.notion h2,
+.notion h3 {
+	margin: 4.8rem 0 1.6rem;
+	font-size: 1.8rem;
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.notion h4 {
+	margin: 2.8rem 0 1.2rem;
+	font-size: 1.6rem;
+	line-height: 1.3;
+	font-weight: 600;
+}
+
+.notion [id] {
+	scroll-margin-top: 2.4rem;
+}
+
+.notion .callout {
 	font-style: normal;
 }
 
-.blog-content figure {
+.notion blockquote > * + *,
+.notion details > * + * {
+	margin-top: 1.2rem;
+}
+
+.notion figure {
 	margin: 1.6rem 0 2.4rem;
 }
 
-.blog-content figure img,
-.blog-content figure video {
+.notion figure img,
+.notion figure video {
 	max-width: 100%;
 	margin: 0;
 }
 
-.blog-content figcaption {
+.notion figcaption {
 	margin-top: 0.8rem;
 	font-size: 1.4rem;
 	opacity: 0.7;
 }
 
-.blog-content table {
+.notion table {
 	margin: 1.6rem 0 2.4rem;
 	border-collapse: collapse;
 	font-size: 1.5rem;
 }
 
-.blog-content th,
-.blog-content td {
+.notion th,
+.notion td {
 	padding: 0.6rem 1.2rem 0.6rem 0;
 	border-bottom: 1px solid rgba(0, 0, 0, 0.15);
 	text-align: left;
 	vertical-align: top;
 }
 
-.blog-content th {
+.notion th {
 	font-weight: 600;
+}
+
+.notion summary {
+	cursor: pointer;
+}
+
+.index .toc {
+	margin: 0.4rem 0 0.6rem;
+	padding: 0;
+	list-style: none;
+}
+
+.index .toc a {
+	color: rgba(0, 0, 0, 0.55);
 }
 
 .blog-back {
