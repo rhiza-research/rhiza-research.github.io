@@ -30,10 +30,13 @@ permalink: "{{ notionPage.url }}"
 		.notion-title { font-weight: 700; }
 		.notion-quote { font-size: 1em; }
 		.notion-page-icon-hero.notion-page-icon-span { left: min(16px, 8vw); margin-left: 0; }
+		.notion-aside-table-of-contents { min-width: 0; width: 200px; padding: 0 12px; }
+		.notion-table-of-contents-item[hidden] { display: none; }
+		.notion-table-of-contents-item-body { overflow: hidden; text-overflow: ellipsis; }
 		@media (max-width: 1299px) {
 			.notion-header .notion-nav-header { right: 44px; overflow: hidden; }
 			.notion-aside { display: flex; position: static; order: -1; align-items: flex-start; padding: 0 2px; }
-			.notion-aside-table-of-contents { min-width: 0; max-height: 9em; }
+			.notion-aside-table-of-contents { width: auto; padding: 0; max-height: 9em; }
 		}
 		.notion-callout-text { min-width: 0; }
 		.notion-asset-wrapper-video > div { height: auto !important; }
@@ -51,9 +54,15 @@ permalink: "{{ notionPage.url }}"
 	{{ notionPage.html | safe }}
 	<script>
 		const links = [...document.querySelectorAll(".notion-table-of-contents-item")], heads = [...document.querySelectorAll(".notion-h")];
+		let group = -1;
+		const groups = links.map((a) => (a.className.includes("level-0") ? ++group : group));
 		const spy = () => {
 			const cur = heads.findLast((h) => h.getBoundingClientRect().top < 64) ?? heads[0];
-			links.forEach((a) => a.classList.toggle("notion-table-of-contents-active-item", a.hash === "#" + cur.dataset.id));
+			const i = links.findIndex((a) => a.hash === "#" + cur.dataset.id);
+			links.forEach((a, j) => {
+				a.classList.toggle("notion-table-of-contents-active-item", j === i);
+				a.hidden = !a.className.includes("level-0") && groups[j] !== groups[i];
+			});
 		};
 		addEventListener("scroll", spy, { passive: true });
 		spy();
