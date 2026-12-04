@@ -3,10 +3,7 @@ Website repository for Rhiza Reserach
 
 ## Notion pages
 
-Every Notion page shared with the site's Notion integration is published, with its subpages, at
-`rhizaresearch.org/<page title>/<subpage title>/`. To publish a page, open it in Notion, choose
-**•••** → **Connections**, and add the integration; remove it to unpublish. The site rebuilds every
-hour, or on demand from **Actions** → **Deploy GitHub Pages** → **Run workflow**.
-
-The integration's token is the `NOTION_TOKEN` repository secret. To preview locally, run
-`NOTION_TOKEN=... npm start`.
+Notion pages listed in `src/_data/notion.js` are published, with every subpage, at
+`rhizaresearch.org/<page title>/<subpage title>/` in Notion's own styling. A page must be published to
+the web in Notion (**Share** → **Publish**). To add one, publish it and add its link to the list. The site
+rebuilds every hour, or on demand from **Actions** → **Deploy GitHub Pages** → **Run workflow**.

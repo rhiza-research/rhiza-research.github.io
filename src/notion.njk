@@ -1,20 +1,25 @@
 ---
-layout: blog-base.njk
-sidebar: notion-nav.njk
 pagination:
   data: notion
   size: 1
   alias: notionPage
 permalink: "{{ notionPage.url }}"
-eleventyComputed:
-  title: "{{ notionPage.title | safe }}"
 ---
-<article class="blog-post">
-	<h2>{{ notionPage.title }}</h2>
-	<div class="blog-content notion">
-		{{ notionPage.html | safe }}
-	</div>
-	{% if notionPage.parent %}
-	<p class="blog-back"><a href="{{ notionPage.parent.url | url }}">← {{ notionPage.parent.title }}</a></p>
-	{% endif %}
-</article>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{{ notionPage.title }}</title>
+	<link rel="icon" href="{{ '/favicon.ico' | url }}" />
+	<link rel="stylesheet" href="{{ '/assets/css/notion.css' | url }}" />
+	<style>
+		body { margin: 0; }
+		.notion-callout-text { min-width: 0; }
+		.notion-asset-wrapper-video > div { height: auto !important; }
+	</style>
+</head>
+<body>
+	{{ notionPage.html | safe }}
+</body>
+</html>
