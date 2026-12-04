@@ -5,7 +5,9 @@ module.exports = function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy({ "favicon.ico": "favicon.ico" });
 	eleventyConfig.addPassthroughCopy({ CNAME: "CNAME" });
 	eleventyConfig.addPassthroughCopy({ "src/blog-assets": "blog-assets" });
-	eleventyConfig.addPassthroughCopy({ "node_modules/react-notion-x/src/styles.css": "assets/css/notion.css" });
+	eleventyConfig.addPassthroughCopy({
+		"node_modules/react-notion-x/src/styles.css": "assets/css/notion.css",
+	});
 
 	eleventyConfig.addCollection("posts", (collectionApi) =>
 		collectionApi.getFilteredByTag("posts").sort((a, b) => b.date - a.date)
