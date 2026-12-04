@@ -30,9 +30,10 @@ permalink: "{{ notionPage.url }}"
 		.notion-title { font-weight: 700; }
 		.notion-quote { font-size: 1em; }
 		.notion-page-icon-hero.notion-page-icon-span { left: min(16px, 8vw); margin-left: 0; }
-		.notion-aside-table-of-contents { min-width: 0; width: 200px; padding: 0 12px; }
+		.notion-aside-table-of-contents { min-width: 0; width: 220px; padding: 0 12px; }
 		.notion-table-of-contents-item[hidden] { display: none; }
-		.notion-table-of-contents-item-body { overflow: hidden; text-overflow: ellipsis; }
+		.notion-aside-table-of-contents .notion-table-of-contents-item { white-space: normal; line-height: 1.3; }
+		.notion-table-of-contents-item-indent-level-1, .notion-table-of-contents-item-indent-level-2 { padding-left: 20px; }
 		@media (max-width: 1299px) {
 			.notion-header .notion-nav-header { right: 44px; overflow: hidden; }
 			.notion-aside { display: flex; position: static; order: -1; align-items: flex-start; padding: 0 2px; }
