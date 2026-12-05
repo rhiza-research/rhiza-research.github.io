@@ -8,6 +8,8 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: ["main", "master"]
+  schedule:
+    - cron: "0 * * * *" # picks up Notion edits
   workflow_dispatch:
 
 permissions:

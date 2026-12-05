@@ -1,0 +1,72 @@
+---
+pagination:
+  data: notion
+  size: 1
+  alias: notionPage
+permalink: "{{ notionPage.url }}"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{{ notionPage.title }}</title>
+	<link rel="icon" href="{{ '/favicon.ico' | url }}" />
+	<link rel="stylesheet" href="{{ '/assets/css/notion.css' | url }}" />
+	<script>
+		document.documentElement.classList.toggle("dark-mode", (localStorage.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark");
+	</script>
+	<style>
+		:root { --notion-font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+		.dark-mode {
+			--fg-color: rgba(255, 255, 255, 0.81);
+			--bg-color: #191919;
+			--bg-color-0: rgba(255, 255, 255, 0.055);
+			--bg-color-1: #202020;
+			--bg-color-2: rgba(255, 255, 255, 0.094);
+			--notion-gray_background_co: #252525;
+		}
+		body { margin: 0; background: var(--bg-color); }
+		.notion-title { font-weight: 700; }
+		.notion-quote { font-size: 1em; }
+		.notion-page-icon-hero.notion-page-icon-span { left: min(16px, 8vw); margin-left: 0; }
+		.notion-aside-table-of-contents { min-width: 0; width: 220px; padding: 0 12px; }
+		.notion-table-of-contents-item[hidden] { display: none; }
+		.notion-aside-table-of-contents .notion-table-of-contents-item { white-space: normal; line-height: 1.3; }
+		.notion-table-of-contents-item-indent-level-1, .notion-table-of-contents-item-indent-level-2 { padding-left: 20px; }
+		@media (max-width: 1299px) {
+			.notion-header .notion-nav-header { right: 44px; overflow: hidden; }
+			.notion-aside { display: flex; position: static; order: -1; align-items: flex-start; padding: 0 2px; }
+			.notion-aside-table-of-contents { width: auto; padding: 0; max-height: 9em; }
+		}
+		.notion-callout-text { min-width: 0; }
+		.notion-asset-wrapper-video > div { height: auto !important; }
+		.theme-toggle { position: fixed; top: 8px; right: 12px; z-index: 201; display: flex; padding: 5px; border: 0; border-radius: 6px; background: none; color: var(--fg-color); cursor: pointer; }
+		.theme-toggle:hover { background: var(--bg-color-0); }
+		.theme-toggle svg + svg, .dark-mode .theme-toggle svg:first-child { display: none; }
+		.dark-mode .theme-toggle svg + svg { display: block; }
+	</style>
+</head>
+<body>
+	<button class="theme-toggle" aria-label="Toggle dark mode" onclick="localStorage.theme = document.documentElement.classList.toggle('dark-mode') ? 'dark' : 'light'">
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+	</button>
+	{{ notionPage.html | safe }}
+	<script>
+		const links = [...document.querySelectorAll(".notion-table-of-contents-item")], heads = [...document.querySelectorAll(".notion-h")];
+		let group = -1;
+		const groups = links.map((a) => (a.className.includes("level-0") ? ++group : group));
+		const spy = () => {
+			const cur = heads.findLast((h) => h.getBoundingClientRect().top < 64) ?? heads[0];
+			const i = links.findIndex((a) => a.hash === "#" + cur.dataset.id);
+			links.forEach((a, j) => {
+				a.classList.toggle("notion-table-of-contents-active-item", j === i);
+				a.hidden = !a.className.includes("level-0") && groups[j] !== groups[i];
+			});
+		};
+		addEventListener("scroll", spy, { passive: true });
+		spy();
+	</script>
+</body>
+</html>

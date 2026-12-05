@@ -10,6 +10,11 @@
     "start": "npx @11ty/eleventy --serve"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.2"
+    "@11ty/eleventy": "^3.1.2",
+    "notion-client": "^8.0.8",
+    "notion-utils": "^8.0.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-notion-x": "^8.0.8"
   }
 }
